@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EFG GmbH – Intranet v2.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f5f0e8;
+  --paper2: #ede8dc;
+  --paper3: #e4ddd0;
+  --ink: #1a1610;
+  --ink2: #3d3628;
+  --ink3: #6b6050;
+  --red: #c0392b;
+  --red-light: rgba(192,57,43,0.1);
+  --green: #2d6a4f;
+  --green-light: rgba(45,106,79,0.1);
+  --toxic: #5cb85c;
+  --gold: #b8860b;
+  --gold-light: rgba(184,134,11,0.1);
+  --blue: #2980b9;
+  --border: rgba(26,22,16,0.15);
+  --border2: rgba(26,22,16,0.25);
+  --shadow: 0 2px 8px rgba(26,22,16,0.12);
+  --shadow-lg: 0 8px 32px rgba(26,22,16,0.18);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--paper2);
+  color: var(--ink);
+  min-height: 100vh;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(26,22,16,0.04) 27px, rgba(26,22,16,0.04) 28px);
+}
+
+/* HEADER */
+.site-header {
+  background: var(--ink); color: var(--paper);
+  padding: 0 28px; display: flex; align-items: stretch;
+  border-bottom: 3px solid var(--red);
+  position: sticky; top: 0; z-index: 100;
+  gap: 0;
+}
+.header-brand {
+  padding: 12px 24px 12px 0; border-right: 1px solid rgba(255,255,255,0.1);
+  display: flex; flex-direction: column; justify-content: center; flex: 0 0 auto;
+}
+.brand-title { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:900; line-height:1.1; }
+.brand-sub { font-family:'IBM Plex Mono',monospace; font-size:0.52rem; letter-spacing:0.2em; color:rgba(255,255,255,0.3); text-transform:uppercase; margin-top:2px; }
+.header-nav { display:flex; align-items:stretch; padding-left:8px; }
+.nav-btn {
+  background:none; border:none; color:rgba(255,255,255,0.45);
+  font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase;
+  padding:0 18px; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-3px;
+  transition:color .15s, border-color .15s; white-space:nowrap;
+}
+.nav-btn:hover { color:var(--paper); }
+.nav-btn.active { color:var(--paper); border-bottom-color:var(--toxic); }
+.header-right { margin-left:auto; padding-left:20px; display:flex; align-items:center; gap:8px; }
+.status-dot { width:6px; height:6px; border-radius:50%; background:var(--toxic); animation:blink 2s infinite; }
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.status-txt { font-family:'IBM Plex Mono',monospace; font-size:0.55rem; color:rgba(255,255,255,0.3); text-transform:uppercase; letter-spacing:0.15em; }
+
+/* LAYOUT */
+.app-body { display:grid; grid-template-columns:1fr 240px; min-height:calc(100vh - 52px); }
+.main-col { padding:24px 24px 40px 28px; }
+.side-col { background:var(--ink); border-left:1px solid rgba(255,255,255,0.06); padding:18px 14px; display:flex; flex-direction:column; gap:18px; overflow-y:auto; }
+
+/* TAB PANELS */
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+/* PAGE HEADER */
+.page-hd { margin-bottom:20px; }
+.page-ey { font-family:'IBM Plex Mono',monospace; font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--ink3); margin-bottom:3px; }
+.page-h1 { font-family:'Playfair Display',serif; font-size:1.75rem; font-weight:900; line-height:1.1; color:var(--ink); }
+.page-h1 em { color:var(--red); font-style:normal; }
+
+/* BOXES */
+.box { background:var(--paper); border:1px solid var(--border2); border-radius:3px; box-shadow:var(--shadow); }
+.box-hd { padding:10px 14px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.box-lbl { font-family:'IBM Plex Mono',monospace; font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3); font-weight:600; }
+.box-body { padding:14px; }
+
+/* CHAOS METER */
+.chaos-box { background:var(--paper); border:1px solid var(--border2); border-radius:3px; padding:14px; box-shadow:var(--shadow); margin-bottom:14px; }
+.chaos-top { display:flex; align-items:baseline; gap:10px; margin-bottom:10px; }
+.chaos-lbl { font-family:'IBM Plex Mono',monospace; font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3); flex:1; }
+.chaos-val { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--ink); line-height:1; }
+.chaos-val span { font-size:0.85rem; color:var(--ink3); font-family:'IBM Plex Mono',monospace; }
+.chaos-track { height:9px; background:var(--paper3); border:1px solid var(--border2); border-radius:2px; overflow:hidden; margin-bottom:8px; }
+.chaos-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--red)); border-radius:2px; transition:width .5s ease; }
+.chaos-segs { display:flex; justify-content:space-between; margin-bottom:8px; }
+.cseg { font-family:'IBM Plex Mono',monospace; font-size:0.52rem; color:var(--ink3); display:flex; flex-direction:column; align-items:center; gap:2px; }
+.cseg.hit { color:var(--red); }
+.cseg-mark { width:1px; height:5px; background:currentColor; }
+.chaos-adj { display:flex; gap:5px; align-items:center; }
+.adj-btn { font-family:'IBM Plex Mono',monospace; font-size:0.68rem; font-weight:600; padding:4px 10px; border-radius:2px; cursor:pointer; border:1px solid var(--border2); background:var(--paper3); color:var(--ink2); transition:all .1s; }
+.adj-btn:hover { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.adj-lbl { font-family:'IBM Plex Mono',monospace; font-size:0.55rem; color:var(--ink3); margin-left:4px; }
+
+/* PLAYERS */
+.players-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; margin-bottom:14px; }
+.pcard { background:var(--paper); border:1px solid var(--border2); border-radius:3px; box-shadow:var(--shadow); overflow:hidden; position:relative; transition:box-shadow .18s; }
+.pcard:hover { box-shadow:var(--shadow-lg); }
+.pcard.villain { border-color:var(--red); }
+.pcard.villain::before { content:'VILLAIN'; position:absolute; top:8px; right:-18px; background:var(--red); color:#fff; font-family:'IBM Plex Mono',monospace; font-size:0.48rem; letter-spacing:0.15em; padding:3px 24px; transform:rotate(45deg); font-weight:600; }
+.pcard-top { background:var(--ink); padding:9px 12px; display:flex; align-items:center; gap:6px; }
+.pcard.villain .pcard-top { background:var(--red); }
+.pcard-num { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:900; color:rgba(255,255,255,0.2); line-height:1; }
+.pname-input { background:none; border:none; color:#fff; font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:0.88rem; flex:1; outline:none; min-width:0; }
+.pname-input::placeholder { color:rgba(255,255,255,0.3); }
+.prm-btn { background:none; border:none; color:rgba(255,255,255,0.25); cursor:pointer; font-size:0.85rem; padding:2px; transition:color .12s; }
+.prm-btn:hover { color:#fff; }
+.pstats { display:grid; grid-template-columns:1fr 1fr 1fr; }
+.ps { padding:12px 6px 8px; border-right:1px solid var(--border); text-align:center; }
+.ps:last-child { border-right:none; }
+.ps-lbl { font-family:'IBM Plex Mono',monospace; font-size:0.5rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink3); margin-bottom:3px; }
+.ps-val { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; line-height:1; }
+.ps-val.geld { color:var(--gold); }
+.ps-val.moral { color:var(--green); }
+.ps-val.moral.low { color:var(--gold); }
+.ps-val.moral.bad { color:var(--red); }
+.ps-val.pts { color:var(--ink2); font-size:1.4rem; }
+.ps-btns { display:flex; gap:3px; justify-content:center; margin-top:5px; }
+.ps-btn { width:22px; height:22px; background:var(--paper3); border:1px solid var(--border2); color:var(--ink2); cursor:pointer; border-radius:2px; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; font-weight:600; display:flex; align-items:center; justify-content:center; transition:all .1s; }
+.ps-btn:hover { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.pcard-ft { padding:6px 12px; border-top:1px solid var(--border); display:flex; gap:5px; align-items:center; flex-wrap:wrap; min-height:28px; }
+.ptag { font-family:'IBM Plex Mono',monospace; font-size:0.52rem; letter-spacing:0.08em; text-transform:uppercase; padding:2px 6px; border-radius:2px; }
+.ptag-warn { background:var(--gold-light); color:var(--gold); border:1px solid rgba(184,134,11,0.25); }
+.ptag-danger { background:var(--red-light); color:var(--red); border:1px solid rgba(192,57,43,0.25); }
+.ptag-score { background:var(--paper3); color:var(--ink3); border:1px solid var(--border); margin-left:auto; }
+
+/* DRAW AREA */
+.draw-grid { display:grid; grid-template-columns:90px 1fr; gap:14px; align-items:start; }
+.deck-wrap { cursor:pointer; user-select:none; }
+.deck-stack { width:90px; height:126px; position:relative; }
+.dl { position:absolute; width:82px; height:116px; border-radius:5px; }
+.dl:nth-child(1) { bottom:0; right:0; transform:rotate(4deg); background:#2a2418; border:1px solid rgba(255,255,255,0.06); }
+.dl:nth-child(2) { bottom:4px; right:4px; transform:rotate(1.5deg); background:#201c12; border:1px solid rgba(255,255,255,0.07); }
+.dl.top {
+  bottom:8px; right:8px; background:var(--ink); border:1px solid rgba(255,255,255,0.1);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:1.8rem; color:rgba(255,255,255,0.1);
+  transition:transform .15s, box-shadow .15s;
+}
+.deck-wrap:hover .dl.top { transform:rotate(-2deg) scale(1.03); box-shadow:0 8px 20px rgba(0,0,0,0.4); }
+.deck-hint { font-family:'IBM Plex Mono',monospace; font-size:0.5rem; color:var(--ink3); text-align:center; margin-top:5px; letter-spacing:0.1em; text-transform:uppercase; }
+.deck-sel { margin-top:6px; width:90px; background:var(--paper3); border:1px solid var(--border2); border-radius:2px; padding:4px 6px; font-family:'IBM Plex Mono',monospace; font-size:0.58rem; color:var(--ink); outline:none; cursor:pointer; }
+.drawn-area { min-height:126px; }
+.drawn-empty { font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--ink3); line-height:1.7; padding:12px 0; font-style:italic; }
+.drawn-card { background:var(--paper); border:1px solid var(--border2); border-radius:3px; padding:14px; box-shadow:var(--shadow-lg); position:relative; overflow:hidden; animation:flip .3s cubic-bezier(.4,0,.2,1); }
+@keyframes flip { from{transform:rotateY(80deg) scale(.95);opacity:0} to{transform:rotateY(0) scale(1);opacity:1} }
+.drawn-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; }
+.drawn-card.dProjekt::before { background:var(--gold); }
+.drawn-card.dEreignis::before { background:var(--blue); }
+.drawn-card.dAktion::before { background:var(--green); }
+.drawn-card.dUltra::before { background:var(--red); }
+.dc-badge { font-family:'IBM Plex Mono',monospace; font-size:0.55rem; letter-spacing:0.16em; text-transform:uppercase; padding:2px 7px; border-radius:2px; display:inline-block; margin-bottom:9px; }
+.dcb-Projekt { background:var(--gold-light); color:var(--gold); }
+.dcb-Ereignis { background:rgba(41,128,185,0.1); color:var(--blue); }
+.dcb-Aktion { background:var(--green-light); color:var(--green); }
+.dcb-Ultra { background:var(--red-light); color:var(--red); }
+.dc-name { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; line-height:1.2; margin-bottom:7px; color:var(--ink); }
+.dc-effect { font-size:0.8rem; color:var(--ink3); line-height:1.5; }
+.dc-vals { display:flex; gap:5px; flex-wrap:wrap; margin-top:8px; }
+.dval { font-family:'IBM Plex Mono',monospace; font-size:0.62rem; padding:2px 6px; border-radius:2px; font-weight:500; }
+.dv-g { background:var(--gold-light); color:var(--gold); }
+.dv-mp { background:var(--green-light); color:var(--green); }
+.dv-mn { background:var(--red-light); color:var(--red); }
+.dv-c { background:rgba(192,57,43,0.08); color:#e74c3c; }
+
+/* SIDEBAR */
+.side-lbl { font-family:'IBM Plex Mono',monospace; font-size:0.52rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.25); margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+.side-lbl::after { content:''; flex:1; height:1px; background:rgba(255,255,255,0.06); }
+.round-box { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); border-radius:3px; padding:10px 12px; display:flex; align-items:baseline; gap:6px; }
+.rnd-num { font-family:'Playfair Display',serif; font-size:2.4rem; font-weight:900; color:#fff; line-height:1; }
+.rnd-lbl { font-family:'IBM Plex Mono',monospace; font-size:0.58rem; color:rgba(255,255,255,0.25); text-transform:uppercase; letter-spacing:0.12em; }
+.phase-dots { display:flex; flex-direction:column; gap:4px; }
+.ph-row { display:flex; align-items:center; gap:8px; cursor:pointer; padding:5px 7px; border-radius:3px; transition:background .12s; }
+.ph-row:hover { background:rgba(255,255,255,0.05); }
+.ph-dot { width:7px; height:7px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.18); background:transparent; flex:0 0 auto; transition:all .15s; }
+.ph-row.active .ph-dot { background:var(--toxic); border-color:var(--toxic); box-shadow:0 0 5px rgba(92,184,92,0.5); }
+.ph-row.done .ph-dot { background:rgba(255,255,255,0.18); border-color:rgba(255,255,255,0.18); }
+.ph-txt { font-family:'IBM Plex Mono',monospace; font-size:0.62rem; color:rgba(255,255,255,0.28); transition:color .15s; }
+.ph-row.active .ph-txt { color:rgba(255,255,255,0.82); }
+.ph-row.done .ph-txt { color:rgba(255,255,255,0.2); }
+.ph-btns { display:flex; gap:5px; margin-top:6px; }
+.ph-btn { flex:1; font-family:'IBM Plex Mono',monospace; font-size:0.6rem; font-weight:600; padding:7px 4px; border-radius:2px; cursor:pointer; border:none; text-transform:uppercase; letter-spacing:0.05em; transition:all .12s; }
+.ph-next { background:var(--toxic); color:var(--ink); }
+.ph-next:hover { background:#6fd66f; }
+.ph-prev { background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.45); }
+.ph-prev:hover { background:rgba(255,255,255,0.12); color:rgba(255,255,255,0.75); }
+.side-btn { width:100%; font-family:'IBM Plex Mono',monospace; font-size:0.58rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; padding:7px; border-radius:2px; cursor:pointer; border:1px dashed rgba(255,255,255,0.14); background:none; color:rgba(255,255,255,0.3); transition:all .15s; margin-bottom:5px; }
+.side-btn:hover { border-style:solid; border-color:rgba(255,255,255,0.28); color:rgba(255,255,255,0.7); }
+.side-btn.del:hover { border-color:var(--red); color:var(--red); }
+.side-log-wrap { flex:1; overflow:hidden; display:flex; flex-direction:column; min-height:120px; }
+.side-log { flex:1; overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,0.08) transparent; }
+.log-it { padding:4px 7px; font-family:'IBM Plex Mono',monospace; font-size:0.58rem; color:rgba(255,255,255,0.28); line-height:1.4; border-left:2px solid transparent; }
+.log-it.warn { color:rgba(184,134,11,0.75); border-left-color:var(--gold); }
+.log-it.danger { color:rgba(192,57,43,0.85); border-left-color:var(--red); }
+.log-it.good { color:rgba(92,184,92,0.75); border-left-color:var(--toxic); }
+.log-r { color:rgba(255,255,255,0.13); margin-right:4px; }
+
+/* TWO DECKS */
+.two-decks-grid { display:grid; grid-template-columns:1fr auto 1fr; gap:0; align-items:start; }
+.deck-section { padding:4px 0; }
+.deck-divider { width:1px; background:var(--border2); margin:0 18px; align-self:stretch; }
+.deck-lbl-row { margin-bottom:10px; }
+.deck-section-lbl { font-family:'IBM Plex Mono',monospace; font-size:0.65rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink2); display:block; }
+.deck-section-sub { font-family:'IBM Plex Mono',monospace; font-size:0.55rem; color:var(--ink3); letter-spacing:0.08em; }
+@media(max-width:700px){.two-decks-grid{grid-template-columns:1fr;}.deck-divider{width:100%;height:1px;margin:14px 0;}}
+
+/* CARD BROWSER */
+.browser-bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+.search-fld { flex:1; min-width:160px; background:var(--paper); border:1px solid var(--border2); border-radius:2px; padding:8px 12px; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--ink); outline:none; }
+.search-fld:focus { border-color:var(--ink2); }
+.type-pills { display:flex; gap:5px; flex-wrap:wrap; }
+.tp { font-family:'IBM Plex Mono',monospace; font-size:0.58rem; letter-spacing:0.1em; text-transform:uppercase; padding:6px 11px; border-radius:2px; cursor:pointer; background:var(--paper); border:1px solid var(--border2); color:var(--ink3); transition:all .12s; }
+.tp:hover { border-color:var(--ink2); color:var(--ink); }
+.tp.active { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+.tp.t-Projekt.active { background:var(--gold); border-color:var(--gold); }
+.tp.t-Ereignis.active { background:var(--blue); border-color:var(--blue); }
+.tp.t-Aktion.active { background:var(--green); border-color:var(--green); }
+.tp.t-Ultra.active { background:var(--red); border-color:var(--red); }
+.card-ct { font-family:'IBM Plex Mono',monospace; font-size:0.6rem; color:var(--ink3); margin-bottom:10px; }
+.cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px; }
+.gc { background:var(--paper); border:1px solid var(--border2); border-radius:3px; padding:12px 12px 12px 16px; position:relative; overflow:hidden; transition:box-shadow .15s,transform .12s; }
+.gc:hover { box-shadow:var(--shadow-lg); transform:translateY(-1px); }
+.gc::before { content:''; position:absolute; top:0; left:0; width:3px; bottom:0; }
+.gc.t-Projekt::before { background:var(--gold); }
+.gc.t-Ereignis::before { background:var(--blue); }
+.gc.t-Aktion::before { background:var(--green); }
+.gc.t-Ultra::before { background:var(--red); }
+.gc-type { font-family:'IBM Plex Mono',monospace; font-size:0.52rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--ink3); margin-bottom:6px; display:block; }
+.gc-name { font-weight:600; font-size:0.85rem; margin-bottom:4px; color:var(--ink); line-height:1.3; }
+.gc-effect { font-size:0.76rem; color:var(--ink3); line-height:1.45; }
+.gc-vals { display:flex; gap:4px; flex-wrap:wrap; margin-top:6px; }
+
+/* TURN POPUP */
+#turnPopup {
+  display:none; position:fixed; inset:0; z-index:999;
+  background:rgba(26,22,16,0.72); backdrop-filter:blur(3px);
+  align-items:center; justify-content:center;
+}
+#turnPopup.show { display:flex; }
+.turn-box {
+  background:var(--paper); border:2px solid var(--ink2); border-radius:4px;
+  padding:32px 44px; text-align:center; box-shadow:var(--shadow-lg);
+  animation:popIn .25s cubic-bezier(.4,0,.2,1);
+  max-width:360px; width:90%;
+}
+@keyframes popIn { from{transform:scale(.88);opacity:0} to{transform:scale(1);opacity:1} }
+.turn-eyebrow { font-family:'IBM Plex Mono',monospace; font-size:0.55rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--ink3); margin-bottom:6px; }
+.turn-name { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--ink); line-height:1.1; margin-bottom:10px; }
+.turn-effects { font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--ink2); margin-bottom:18px; line-height:1.8; min-height:1.4em; }
+.turn-effect-row { display:flex; align-items:center; justify-content:center; gap:6px; }
+.turn-btn {
+  background:var(--ink); color:var(--paper); border:none; border-radius:2px;
+  font-family:'IBM Plex Mono',monospace; font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; padding:10px 28px;
+  cursor:pointer; transition:background .12s;
+}
+.turn-btn:hover { background:var(--ink2); }
+
+/* CURRENT PLAYER HIGHLIGHT */
+.pcard.current-turn { outline:3px solid var(--toxic); outline-offset:2px; box-shadow:0 0 18px rgba(92,184,92,0.25); }
+
+/* RULES */
+.rules-doc { max-width:720px; }
+.r-sec { margin-bottom:28px; }
+.r-h2 { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:700; color:var(--ink); margin-bottom:10px; padding-bottom:6px; border-bottom:2px solid var(--ink); display:flex; align-items:baseline; gap:8px; }
+.r-par { font-family:'IBM Plex Mono',monospace; font-size:0.62rem; color:var(--ink3); letter-spacing:0.08em; }
+.r-block { background:var(--paper); border:1px solid var(--border2); border-radius:3px; padding:12px 14px; margin-bottom:7px; font-size:0.83rem; color:var(--ink2); line-height:1.65; }
+.r-block strong { color:var(--ink); }
+.r-block h3 { font-size:0.85rem; color:var(--ink); margin-bottom:5px; font-weight:600; }
+.r-block.fl-r { border-left:3px solid var(--red); }
+.r-block.fl-g { border-left:3px solid var(--gold); }
+.r-block.fl-gr { border-left:3px solid var(--green); }
+.phases-g { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.ph-rule { background:var(--paper); border:1px solid var(--border2); border-radius:3px; padding:12px; }
+.ph-rule-n { font-family:'Playfair Display',serif; font-size:2rem; color:var(--red); opacity:.3; line-height:1; margin-bottom:3px; }
+.ph-rule-t { font-weight:600; font-size:0.85rem; margin-bottom:4px; }
+.ph-rule-d { font-size:0.76rem; color:var(--ink3); line-height:1.5; }
+.tbl { width:100%; border-collapse:collapse; font-size:0.8rem; }
+.tbl th { text-align:left; padding:6px 10px; border-bottom:2px solid var(--ink); font-family:'IBM Plex Mono',monospace; font-size:0.57rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink3); }
+.tbl td { padding:8px 10px; border-bottom:1px solid var(--border); color:var(--ink2); vertical-align:top; }
+.tbl td:first-child { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--red); font-weight:700; white-space:nowrap; }
+.mat-row { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:8px; }
+.mat { background:var(--paper); border:1px solid var(--border2); border-radius:3px; padding:10px 14px; text-align:center; min-width:90px; }
+.mat-n { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; line-height:1; }
+.mat-l { font-family:'IBM Plex Mono',monospace; font-size:0.55rem; color:var(--ink3); margin-top:2px; text-transform:uppercase; letter-spacing:0.1em; }
+
+/* SETUP — Fullscreen Startmenü */
+#startMenu {
+  position:fixed; inset:0; z-index:500;
+  background:var(--paper2);
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(26,22,16,0.04) 27px,rgba(26,22,16,0.04) 28px);
+  display:flex; align-items:center; justify-content:center;
+  padding:24px;
+}
+#startMenu.hidden { display:none; }
+.sm-inner {
+  width:100%; max-width:560px;
+  background:var(--paper); border:1px solid var(--border2);
+  border-radius:4px; box-shadow:var(--shadow-lg);
+  overflow:hidden;
+}
+.sm-header {
+  background:var(--ink); padding:28px 36px 24px;
+  border-bottom:3px solid var(--red);
+}
+.sm-eyebrow { font-family:'IBM Plex Mono',monospace; font-size:0.52rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-bottom:6px; }
+.sm-title { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; color:#fff; line-height:1.1; }
+.sm-title em { color:var(--red); font-style:normal; }
+.sm-subtitle { font-family:'IBM Plex Mono',monospace; font-size:0.6rem; color:rgba(255,255,255,0.25); margin-top:6px; letter-spacing:0.12em; }
+.sm-body { padding:28px 36px 32px; }
+.sm-section { margin-bottom:22px; }
+.sm-lbl { font-family:'IBM Plex Mono',monospace; font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3); display:block; margin-bottom:10px; font-weight:600; }
+.sm-cnt-btns { display:flex; gap:6px; }
+.sm-cnt-btn { width:48px; height:48px; border-radius:2px; background:var(--paper2); border:1px solid var(--border2); font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--ink3); cursor:pointer; transition:all .12s; }
+.sm-cnt-btn:hover { border-color:var(--ink); color:var(--ink); }
+.sm-cnt-btn.active { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+.sm-names { display:grid; gap:8px; }
+.sm-name-row { display:flex; align-items:center; gap:10px; }
+.sm-name-num { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:rgba(26,22,16,0.18); width:18px; flex:0 0 auto; }
+.sm-input { flex:1; background:var(--paper2); border:1px solid var(--border2); border-radius:2px; padding:10px 13px; font-family:'IBM Plex Sans',sans-serif; font-size:0.9rem; color:var(--ink); outline:none; transition:border-color .12s; }
+.sm-input:focus { border-color:var(--ink); background:var(--paper); }
+.sm-start-btn { width:100%; padding:15px; background:var(--ink); border:none; border-radius:2px; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--paper); cursor:pointer; transition:background .15s; margin-top:4px; }
+.sm-start-btn:hover { background:var(--red); }
+.sm-divider { height:1px; background:var(--border); margin:0 -36px 22px; }
+
+/* TOAST */
+#toast { position:fixed; bottom:22px; right:22px; z-index:999; background:var(--ink); color:var(--paper); border-radius:3px; padding:11px 16px; font-family:'IBM Plex Mono',monospace; font-size:0.7rem; box-shadow:var(--shadow-lg); transform:translateY(70px); opacity:0; transition:all .2s cubic-bezier(.4,0,.2,1); max-width:280px; line-height:1.4; border-left:3px solid var(--toxic); }
+#toast.show { transform:translateY(0); opacity:1; }
+#toast.warn { border-left-color:var(--gold); }
+#toast.danger { border-left-color:var(--red); }
+
+/* WIN */
+#win { display:none; position:fixed; inset:0; z-index:200; background:rgba(245,240,232,0.96); align-items:center; justify-content:center; flex-direction:column; text-align:center; padding:40px; }
+#win.show { display:flex; }
+.win-stamp { border:6px double var(--red); padding:28px 44px; transform:rotate(-2deg); margin-bottom:22px; }
+.win-t { font-family:'Playfair Display',serif; font-size:3.5rem; font-weight:900; color:var(--red); line-height:1; text-transform:uppercase; letter-spacing:0.04em; }
+.win-s { font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--ink3); margin-top:6px; letter-spacing:0.15em; }
+#winName { color:var(--ink); font-weight:600; }
+.win-btn { background:var(--ink); color:var(--paper); border:none; border-radius:2px; font-family:'IBM Plex Mono',monospace; font-size:0.7rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; padding:11px 26px; cursor:pointer; }
+
+@media(max-width:860px){.app-body{grid-template-columns:1fr}.side-col{display:none}.phases-g{grid-template-columns:1fr}}
+@media(max-width:580px){.main-col{padding:14px}.site-header{padding:0 14px}.draw-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-brand">
+    <div class="brand-title">Ethisch Fragwürdig GmbH</div>
+    <div class="brand-sub">Intranet v2.1 — Intern &amp; Vertraulich</div>
+  </div>
+  <nav class="header-nav">
+    <button class="nav-btn" data-tab="spielstand">Spielstand</button>
+    <button class="nav-btn" data-tab="karten">Kartendeck</button>
+    <button class="nav-btn" data-tab="regeln">Regelwerk</button>
+  </nav>
+  <div class="header-right">
+    <div class="status-dot"></div>
+    <div class="status-txt">Aktiv</div>
+  </div>
+</header>
+
+<div class="app-body">
+<main class="main-col">
+
+  <!-- SPIELSTAND -->
+  <div id="tab-spielstand" class="tab-panel">
+    <div class="page-hd">
+      <div class="page-ey">Lagebericht — Laufendes Geschäftsjahr</div>
+      <div class="page-h1">Firmen<em>übersicht</em></div>
+    </div>
+
+    <div class="chaos-box">
+      <div class="chaos-top">
+        <div class="chaos-lbl">☣ Gesellschaftlicher Chaoswert</div>
+        <div class="chaos-val"><span id="chaosNum">0</span><span> / 20</span></div>
+      </div>
+      <div class="chaos-track"><div class="chaos-fill" id="chaosFill" style="width:0%"></div></div>
+      <div class="chaos-segs">
+        <div class="cseg" data-at="0"><div class="cseg-mark"></div><span>0</span></div>
+        <div class="cseg" data-at="5"><div class="cseg-mark"></div><span>5</span></div>
+        <div class="cseg" data-at="10"><div class="cseg-mark"></div><span>10</span></div>
+        <div class="cseg" data-at="15"><div class="cseg-mark"></div><span>15</span></div>
+        <div class="cseg" data-at="20"><div class="cseg-mark"></div><span>20</span></div>
+      </div>
+      <div class="chaos-adj">
+        <button class="adj-btn" onclick="adjChaos(-2)">−2</button>
+        <button class="adj-btn" onclick="adjChaos(-1)">−1</button>
+        <button class="adj-btn" onclick="adjChaos(1)">+1</button>
+        <button class="adj-btn" onclick="adjChaos(2)">+2</button>
+        <span class="adj-lbl">Chaos anpassen</span>
+      </div>
+    </div>
+
+    <div id="playersGrid" class="players-grid"></div>
+
+    <!-- AKTIONSPHASE BOX — shown only in phase 1 -->
+    <div id="aktionsBox" style="display:none;margin-bottom:14px;">
+      <div class="box">
+        <div class="box-hd">
+          <div class="box-lbl">⚡ Aktionsphase</div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.55rem;color:var(--ink3);">Wenn alle fertig → Seitenleiste „→ Ereignisphase"</span>
+        </div>
+        <div class="box-body">
+          <div style="background:var(--gold-light);border:1px solid rgba(184,134,11,0.25);border-radius:3px;padding:10px 14px;margin-bottom:12px;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--ink2);line-height:1.7;">
+            ⚠ <strong>+1 Moral für 3 Geld</strong> ist eine <strong>Notfallmaßnahme</strong> — nur einsetzen wenn ein Spieler kurz vor dem Villain-Mode steht (Moral ≤ 1). <em>Nicht als Standard-Aktion nutzen!</em>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--ink3);">Spieler wählen:</div>
+            <div id="aktionPlayerBtns" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          </div>
+          <div id="aktionConfirm" style="display:none;margin-top:12px;padding:10px 14px;background:var(--red-light);border:1px solid rgba(192,57,43,0.25);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--ink2);">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-hd">
+        <div class="box-lbl">— Karten ziehen</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.55rem;color:var(--ink3);">Hauptdeck: <span id="mainDeckCount">153</span> · Ereignisse: <span id="eventDeckCount">36</span></span>
+          <button class="adj-btn" onclick="resetDecks()" title="Stapel neu mischen" style="font-size:0.55rem;padding:3px 8px;">↺ Neu mischen</button>
+        </div>
+      </div>
+      <div class="box-body">
+        <div class="two-decks-grid">
+          <!-- HAUPTDECK -->
+          <div class="deck-section">
+            <div class="deck-lbl-row">
+              <span class="deck-section-lbl">Hauptdeck</span>
+              <span class="deck-section-sub">Projekt · Aktion/PR · Ultra</span>
+            </div>
+            <div class="draw-grid">
+              <div class="deck-wrap" onclick="drawFromMain()">
+                <div class="deck-stack">
+                  <div class="dl"></div><div class="dl"></div><div class="dl top">⚜</div>
+                </div>
+                <div class="deck-hint">Klicken</div>
+              </div>
+              <div class="drawn-area"><div id="drawnMain"><div class="drawn-empty">Hauptdeck ziehen…</div></div></div>
+            </div>
+          </div>
+          <!-- DIVIDER -->
+          <div class="deck-divider"></div>
+          <!-- EREIGNISSTAPEL -->
+          <div class="deck-section">
+            <div class="deck-lbl-row">
+              <span class="deck-section-lbl">Ereignisstapel</span>
+              <span class="deck-section-sub">Separate Ereigniskarten</span>
+            </div>
+            <div class="draw-grid">
+              <div class="deck-wrap" onclick="drawFromEvents()">
+                <div class="deck-stack">
+                  <div class="dl" style="background:#1a2a3a"></div>
+                  <div class="dl" style="background:#152030"></div>
+                  <div class="dl top" style="background:#1a2d40;color:rgba(74,158,255,0.2);">⚡</div>
+                </div>
+                <div class="deck-hint">Klicken</div>
+              </div>
+              <div class="drawn-area"><div id="drawnEvent"><div class="drawn-empty">Ereignisstapel ziehen…</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KARTEN -->
+  <div id="tab-karten" class="tab-panel">
+    <div class="page-hd">
+      <div class="page-ey">Vollständiges Firmenarchiv</div>
+      <div class="page-h1">Karten<em>deck</em></div>
+    </div>
+    <div class="browser-bar">
+      <input type="text" class="search-fld" id="searchFld" placeholder="Karte suchen…">
+      <div class="type-pills">
+        <button class="tp active" data-t="Alle">Alle</button>
+        <button class="tp t-Projekt" data-t="Projekt">Projekt</button>
+        <button class="tp t-Ereignis" data-t="Ereignis">Ereignis</button>
+        <button class="tp t-Aktion" data-t="Aktion">Aktion/PR</button>
+        <button class="tp t-Ultra" data-t="Ultra">Ultra</button>
+      </div>
+    </div>
+    <div class="card-ct" id="cardCt">174 Karten</div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </div>
+
+  <!-- REGELN -->
+  <div id="tab-regeln" class="tab-panel">
+    <div class="page-hd">
+      <div class="page-ey">Internes Dokument — Nicht für Regulatoren bestimmt</div>
+      <div class="page-h1">Regel<em>werk</em></div>
+    </div>
+    <div class="rules-doc">
+      <div class="r-sec">
+        <div class="r-h2"><span class="r-par">§ 1</span> Spielziel</div>
+        <div class="r-block fl-r">Jeder Spieler leitet eine Firma mit zweifelhaftem Geschäftsmodell. Ziel ist es, am Spielende die meisten <strong>Endpunkte (Geld + Moral)</strong> zu besitzen — ohne moralisch zu kollabieren oder die Gesellschaft vorher ins Chaos zu treiben.</div>
+      </div>
+      <div class="r-sec">
+        <div class="r-h2"><span class="r-par">§ 2</span> Spielmaterial</div>
+        <div class="mat-row">
+          <div class="mat"><div class="mat-n" style="color:var(--gold)">89</div><div class="mat-l">Projektkarten</div></div>
+          <div class="mat"><div class="mat-n" style="color:var(--blue)">36</div><div class="mat-l">Ereigniskarten</div></div>
+          <div class="mat"><div class="mat-n" style="color:var(--green)">28</div><div class="mat-l">Aktions &amp; PR</div></div>
+          <div class="mat"><div class="mat-n" style="color:var(--red)">21</div><div class="mat-l">Ultra-Karten</div></div>
+        </div>
+        <div class="r-block">Projekt-, Aktions-, PR- und Ultra-Karten werden zu einem <strong>Hauptdeck</strong> gemischt. Ereigniskarten bilden einen <strong>separaten Ereignisstapel</strong>. Jeder Spieler erhält zu Beginn <strong>7 Handkarten</strong>, <strong>10 Geld</strong> und <strong>10 Moral</strong>. Der Chaoswert startet bei 0.</div>
+      </div>
+      <div class="r-sec">
+        <div class="r-h2"><span class="r-par">§ 3</span> Rundenablauf</div>
+        <div class="phases-g">
+          <div class="ph-rule"><div class="ph-rule-n">1</div><div class="ph-rule-t">Projektphase</div><div class="ph-rule-d">Im Uhrzeigersinn spielt jeder Spieler eine Projektkarte. Ohne Projekt: 3 Karten ziehen, eine behalten, zwei unter das Deck.</div></div>
+          <div class="ph-rule"><div class="ph-rule-n">2</div><div class="ph-rule-t">Aktionsphase</div><div class="ph-rule-d">Jeder Spieler darf eine Aktions- oder PR-Karte spielen. Moral verändern, Chaos verschieben, andere sabotieren.</div></div>
+          <div class="ph-rule"><div class="ph-rule-n">3</div><div class="ph-rule-t">Ereignisphase</div><div class="ph-rule-d">Oberste Karte des Ereignisstapels aufdecken. Das Ereignis betrifft meist alle Spieler gleichzeitig.</div></div>
+          <div class="ph-rule"><div class="ph-rule-n">4</div><div class="ph-rule-t">Chaosprüfung</div><div class="ph-rule-d">Globalen Chaoswert prüfen. Bei Schwellenwerten treten Krisen in Kraft (siehe § 5).</div></div>
+        </div>
+        <div class="r-block" style="margin-top:8px;">Kartenpflicht: Jeder Spieler muss mind. <strong>eine Karte</strong> pro Runde spielen. Am Rundenende: Karte gespielt → <strong>+1 Karte ziehen</strong>. Neu gemischt → keine Karte. Max. Handgröße: <strong>7 Karten</strong>.</div>
+      </div>
+      <div class="r-sec">
+        <div class="r-h2"><span class="r-par">§ 4</span> Sonderregeln</div>
+        <div class="r-block fl-g"><h3>💳 PR-Notfallregel</h3>Würde ein Spieler auf <strong>Moral 0 oder −1</strong> fallen, darf er <strong>3 Geld bezahlen</strong> und erhält +1 Moral — Moral bleibt bei 1. Nur einmal pro Effekt nutzbar. Benötigt mind. 3 Geld.</div>
+        <div class="r-block fl-r"><h3>😈 Corporate Villain Mode (Moral ≤ −2)</h3>Moral kann nicht mehr steigen · Moralverluste werden ignoriert · Jedes gespielte Projekt erzeugt <strong>+1 zusätzliches Chaos</strong>.</div>
+        <div class="r-block"><h3>🪙 Kein Geld</h3>Bei 0 Geld: keine PR-Notfallmaßnahmen, keine kostenpflichtigen Aktionen. Karten spielen bleibt erlaubt.</div>
+      </div>
+      <div class="r-sec">
+        <div class="r-h2"><span class="r-par">§ 5</span> Chaos-Schwellenwerte</div>
+        <div class="r-block">
+          <table class="tbl">
+            <thead><tr><th>Wert</th><th>Effekt</th></tr></thead>
+            <tbody>
+              <tr><td>5</td><td>Warnung — alle Spieler mit Moral &lt; 3 verlieren 1 Geld.</td></tr>
+              <tr><td>10</td><td>Krise — alle Spieler verlieren 1 Moral.</td></tr>
+              <tr><td>15</td><td>Chaos-Spirale — jede Projektkarte erzeugt +1 zusätzliches Chaos bis Rundenende.</td></tr>
+              <tr><td>20</td><td><strong>Spielende</strong> — sofortiges Ende, Endwertung gilt.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="r-sec">
+        <div class="r-h2"><span class="r-par">§ 6</span> Spielende &amp; Wertung</div>
+        <div class="r-block fl-gr">Spielende wenn: Ein Spieler erreicht <strong>30 Geld</strong> · Chaoswert erreicht <strong>20</strong> · Ereignisstapel ist <strong>leer</strong>.<br><br><strong>Endpunkte = Geld + Moral.</strong> Die meisten Punkte gewinnen.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETUP tab kept for JS compat but hidden -->
+  <div id="tab-setup" class="tab-panel" style="display:none!important;"></div>
+
+</main>
+
+<!-- START MENU OVERLAY -->
+<div id="startMenu">
+  <div class="sm-inner">
+    <div class="sm-header">
+      <div class="sm-eyebrow">Firmengründung · Intranet v2.1</div>
+      <div class="sm-title">Ethisch <em>Fragwürdig</em> GmbH</div>
+      <div class="sm-subtitle">Ein Spiel über fragwürdige Geschäftsmodelle · 3–6 Spieler</div>
+    </div>
+    <div class="sm-body">
+      <div class="sm-section">
+        <label class="sm-lbl">Anzahl Spieler</label>
+        <div class="sm-cnt-btns" id="smCntBtns">
+          <button class="sm-cnt-btn active" data-c="3">3</button>
+          <button class="sm-cnt-btn" data-c="4">4</button>
+          <button class="sm-cnt-btn" data-c="5">5</button>
+          <button class="sm-cnt-btn" data-c="6">6</button>
+        </div>
+      </div>
+      <div class="sm-divider"></div>
+      <div class="sm-section">
+        <label class="sm-lbl">Firmennamen</label>
+        <div class="sm-names" id="smNameInputs"></div>
+      </div>
+      <button class="sm-start-btn" id="smStartBtn">→ Geschäftsbetrieb aufnehmen</button>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="side-col">
+  <div>
+    <div class="side-lbl">Runde</div>
+    <div class="round-box"><div class="rnd-num" id="rndNum">1</div><div class="rnd-lbl">Runde</div></div>
+  </div>
+  <div>
+    <div class="side-lbl">Phase</div>
+    <div class="phase-dots" id="phaseDots">
+      <div class="ph-row active" data-ph="0"><div class="ph-dot"></div><span class="ph-txt">Projektphase</span></div>
+      <div class="ph-row" data-ph="1"><div class="ph-dot"></div><span class="ph-txt">Aktionsphase</span></div>
+      <div class="ph-row" data-ph="2"><div class="ph-dot"></div><span class="ph-txt">Ereignisphase</span></div>
+      <div class="ph-row" data-ph="3"><div class="ph-dot"></div><span class="ph-txt">Chaosprüfung</span></div>
+    </div>
+    <div class="ph-btns">
+      <button class="ph-btn ph-prev" id="phPrev">←</button>
+      <button class="ph-btn ph-next" id="phNext">Weiter →</button>
+    </div>
+  </div>
+  <div>
+    <div class="side-lbl">Aktionen</div>
+    <button class="side-btn" id="addPlrBtn">+ Spieler hinzufügen</button>
+    <button class="side-btn del" id="resetBtn">↺ Zurücksetzen</button>
+  </div>
+  <div class="side-log-wrap">
+    <div class="side-lbl">Protokoll</div>
+    <div class="side-log" id="sideLog"></div>
+  </div>
+</aside>
+</div>
+
+<div id="toast"></div>
+<!-- TURN POPUP -->
+<div id="turnPopup">
+  <div class="turn-box">
+    <div class="turn-eyebrow">Jetzt am Zug</div>
+    <div class="turn-name" id="turnPlayerName">Spieler 1</div>
+    <div class="turn-effects" id="turnEffects"></div>
+    <button class="turn-btn" id="turnOkBtn">OK — Los geht's</button>
+  </div>
+</div>
+
+<div id="win">
+  <div class="win-stamp">
+    <div class="win-t">Gewonnen!</div>
+    <div class="win-s"><span id="winName">Spieler 1</span> — <span id="winScore">0</span> Punkte</div>
+  </div>
+  <button class="win-btn" onclick="document.getElementById('win').classList.remove('show')">Ergebnisse ansehen</button>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const CARDS=[];
+const PD=[['Influencer-Katzenfutter-Test',4,-2,0],['24h Minimalismus-Livestream',3,-1,0],['Motivationsseminar für Haie',5,0,1],['Fake-Produktreview-Kanal',4,-2,0],['TikTok-Wellness-Coach ohne Ausbildung',3,-2,0],['Abonnement für Alpenluft',3,-1,0],['Premium-Leitungswasser',4,-2,0],['Recycling-Abo für nicht recycelbare Dinge',3,-1,0],['Luxus-SUV für Innenstädte',5,-2,1],['Plastikstrohhalm Vintage Edition',3,-1,0],['Schrittzähler-Bewertungs-App',3,-1,0],['KI schreibt Manager-Entschuldigungen',4,-1,0],['Metaverse-Grundstücke verkaufen',5,-2,0],['Smart-Toaster mit Abo-Modell',5,-2,0],['Gesichtsfilter für Bewerbungsgespräche',3,-1,0],['Detox-Saftkur für 89 EUR',4,-2,0],['Millionär in 7 Tagen-Seminar',5,-3,0],['Meditations-App mit 14 Abos',3,-1,0],['Bio-Energiekristalle',4,-2,0],['Anti-Schwerkraft-Schlafkissen',3,-1,0],['Meeting über Meetings optimieren',2,0,0],['PowerPoint-Beratung',3,-1,0],['Firmen-Retreat mit Vertrauensfällen',3,-1,0],['Corporate Mindfulness Workshop',3,-1,0],['Leadership-Podcast',2,0,0],['Premium-Sauerstoff-Bar',4,-2,0],['Künstliche Warteschlange-App',3,-1,0],['Kinder-MBA-Crashkurs',5,-2,0],['Motivationsseminar für Burnout-Manager',4,-2,0],['Luxus-Mülltourismus',4,-2,1],['Abo für personalisierte Werbung',3,-2,0],['KI-generierte Trauerreden',4,-1,0],['Premium-Schlaf-Coaching um 4 Uhr morgens',3,-1,0],['NFT für Parkplatzflächen',5,-2,0],['Emotionen als Service',4,-2,0],['Abo für personalisierte Entschuldigungen',3,-1,0],['Influencer streicheln Produkte live',4,-2,0],['Luxus-Schattenvermietung',3,-1,0],['Startup für digitale Detox Notifications',4,-1,0],['Virtuelle Warteschlangen für echte Warteschlangen',3,-1,0],['Abo für künstlichen Sonnenaufgang',3,-1,0],['Virtuelle Haustiere mit Mikrotransaktionen',4,-2,0],['Premium-WLAN im Wald',3,-1,0],['Abo für exklusive Stille',3,-1,0],['Selfie-Spot im Naturreservat',4,-2,1],['Luxus-Mülltrennung-Coaching',3,-1,0],['App die deine Produktivität bewertet',4,-2,0],['Abo für monatliche Persönlichkeitsanalyse',3,-1,0],['VR-Büro für Meetings die auch Emails sein könnten',3,-1,0],['Influencer empfiehlt Leitungswasser',4,-2,0],['KI-generierte Haustierhoroskope',3,-1,0],['Premium-Wolkenbeobachtung-App',2,0,0],['Luxus-Parkbank-Vermietung',3,-1,0],['NFT für historische Tweets',5,-2,0],['Dating-App für Haustiere',3,-1,0],['Motivationscoach für Pflanzen',3,-1,0],['Abo für personalisierte Motivation',3,-1,0],['Luxus-Fitnessstudio für CEOs',4,-1,0],['Virtuelle Warteschlangen für Freizeitparks',4,-2,0],['Abo für Premium-Support-Warteschlange',4,-2,0],['KI ersetzt Kundenservice',5,-2,1],['App verkauft anonymisierte Nutzerdaten',4,-2,0],['Motivationsseminar für überarbeitete Mitarbeiter',4,-2,0],['Produkt mit absichtlich kurzer Lebensdauer',5,-3,0],['Limited Edition Massenprodukt',4,-2,0],['Abo für Funktionen die früher gratis waren',4,-2,0],['App erhöht Bildschirmzeit',3,-1,0],['Automatisierte Entlassungssoftware',5,-3,1],['Virtuelles Meeting-Abo',3,-1,0],['Briefkastenfirma auf tropischer Insel',8,-3,2],['Algorithmus manipulieren',7,-3,2],['Konkurrenz heimlich aufkaufen',6,-2,1],['Markt künstlich verknappen',6,-2,2],['Produkt mit verstecktem Abo',5,-3,0],['Daten heimlich weiterverkaufen',7,-3,2],['Steuerparadies-Struktur',6,-2,0],['Arbeitsbedingungen optimieren',6,-3,1],['Künstliche Produktknappheit erzeugen',5,-2,1],['Dark-Pattern-App designen',6,-3,1],['KI-generierte Entschuldigungsvideos',4,-1,0],['NFT für echte Steine',5,-2,0],['Luxus-Bunker-Airbnb',4,-1,0],['Dating-App für CEOs',3,-1,0],['Influencer weinen für Sponsoring',4,-2,0],['Bio-Wasser ohne Moleküle',4,-2,0],['Smart-Toaster mit monatlichem Firmware-Abo',5,-2,0],['Baumpflanz-Startup',1,3,0],['Kostenlose Lernplattform',0,2,0],['Open-Source Software spenden',0,2,0]];
+const ER=['Shitstorm auf Social Media – Spieler mit Moral < 5 verlieren 3 Geld','Investigative Dokumentation – Spieler mit den meisten Chaosmarkern verliert 4 Geld','Plötzliches Umweltbewusstsein – Alle verlieren 1 Geld pro unmoralischem Projekt','Tech-Blase platzt – Startup-Projekte bringen diese Runde kein Geld','Neue Regulierung – Spieler mit Chaos ≥ 3 verlieren 2 Moral','Milliardär investiert – Reichster Spieler erhält +5 Geld, verliert 2 Moral','Datenskandal – Alle Tech-Projekte erzeugen +1 Chaos','Nachhaltigkeitstrend – Spieler mit Moral ≥ 8 erhalten +2 Geld','Klagewelle – Spieler mit Moral ≤ 3 verlieren 3 Geld','Boom am Coachingmarkt – Alle Coaching-Projekte bringen +2 Geld','Börsencrash – Alle verlieren 2 Geld','Influencer-Skandal – Influencer-Projekte verlieren 2 Geld','Steuerprüfung – Reichster Spieler verliert 3 Geld','Startup-Hype – Startup-Projekte bringen +2 Geld','Arbeitsmoral sinkt – Alle Spieler verlieren 1 Moral','Viral gegangen – Ein zufälliger Spieler erhält +5 Geld','Öffentliche Empörung – Spieler mit Moral ≤ 4 verlieren 2 Geld','Lobbyismus wirkt – Alle verlieren 1 Moral','Unerwarteter Trend – Wellness-Projekte bringen +2 Geld','Gesellschaftliche Müdigkeit – +2 Chaos ins Spiel','Internet hat neues Meme entdeckt – Alle Spieler erhalten +1 Moral','Großer Datenskandal – Alle Spieler mit Tech-Projekten erhalten +1 Chaos','Konzernfusion – Reichster Spieler erhält +4 Geld','Neue EU-Richtlinie – Spieler mit Chaos ≥ 2 verlieren 1 Geld','Wirtschaftsboom – Alle Projekte bringen +1 Geld','Influencer wird entlarvt – Alle Influencer-Projekte verlieren 2 Geld','Plötzliche Nachhaltigkeitskampagne – Spieler mit Moral ≥ 7 erhalten +2 Geld','Startup-Kultur explodiert – Alle Startup-Projekte bringen +2 Geld','Große Sammelklage – Spieler mit Moral ≤ 4 verlieren 3 Geld','Technologie-Panne – Tech-Projekte erzeugen +1 Chaos','Neuer Skandal irgendwo anders – Alle Spieler bekommen +1 Moral','Internet hat neues Meme gefunden – Alle Skandale vergessen / +2 Moral','Neuer Trend: Empörung – Spieler mit Moral ≤ 4 verlieren 2 Geld','Öffentliche Entschuldigung – Ein Spieler erhält +2 Moral, verliert aber 3 Geld','Regierung diskutiert Regulierung – Alle Spieler verlieren 1 Geld','Investoren verlangen Wachstum – Alle Spieler erhalten +2 Geld und verlieren 1 Moral'];
+const AR=['Greenwashing-Kampagne – +2 Moral','PR-Offensive – Entferne 2 Chaosmarker','Schuld abschieben – Übertrage 2 Chaos auf einen Spieler','Lobbyismus – Ignoriere den nächsten Moralverlust','Whistleblower – Ein Spieler verliert 3 Geld und 1 Moral','Steuertrick – +4 Geld / −1 Moral','Rufmordkampagne – Ein Spieler verliert 2 Moral','Startup-Pivot – Verdopple das Geld eines Projekts','Influencer-Shoutout – +3 Geld','Imagekampagne – +2 Moral, kostet 2 Geld','PR-Krisenteam – Entferne 1 Chaos','Luxus-Imagekampagne – +3 Moral, kostet 3 Geld','Lobbyarbeit intensivieren – Ignoriere die nächste Ereigniskarte','Steueroptimierung – +5 Geld / −2 Moral','Verantwortung delegieren – Übertrage 1 Chaos auf einen Spieler','Investor überzeugt – +4 Geld','Shitstorm umleiten – Ein anderer Spieler erhält 1 Chaos','Corporate Rebranding – +2 Moral','Influencer-Werbung – +3 Geld','Firmenfusion – Erhalte Geld eines Projekts doppelt','PR-Kampagne starten – +2 Moral','Rebranding – Ignoriere den nächsten Moralverlust','Schuld auf Praktikanten schieben – Übertrage 1 Chaos auf einen anderen Spieler','Influencer-Werbung kaufen – +3 Geld','Interne Untersuchung starten – Entferne 1 Chaos','Charity-Gala mit Promis – Zahle 4 Geld / +3 Moral','Wir hören euch zu – Statement – +1 Moral','Influencer entschuldigt sich unter Tränen – +2 Moral / −2 Geld'];
+const UR=['Wir haben die AGB geändert – Alle Spieler verlieren 1 Moral','Der CEO hat getwittert – Der reichste Spieler verliert 3 Moral','Das war ein soziales Experiment – Ein Spieler negiert alle Moralverluste dieser Runde','Oops, Datenleck – Alle Tech-Projekte erzeugen +2 Chaos','Wir pivotieren jetzt zu KI – Verdopple Geld aller Tech-Projekte, aber alle Spieler verlieren 1 Moral','Wir haben die AGB vereinfacht – Alle Spieler verlieren 2 Moral','Der Vorstand hat entschieden – Der reichste Spieler bekommt +5 Geld und verliert 4 Moral','Wir haben unsere Werte überarbeitet – Alle Spieler erhalten +1 Geld, verlieren aber 1 Moral','Synergie-Effizienzprogramm – Alle Spieler verlieren 2 Geld und 1 Moral','Der Algorithmus hat entschieden – Ein zufälliger Spieler verliert 3 Moral','Wir monetarisieren jetzt eure Daten – Alle Spieler erhalten +3 Geld, +2 Chaos und −1 Moral','Wir haben eure Daten verbessert – Alle Spieler verlieren 2 Moral','Der CEO startet Podcast – Der reichste Spieler verliert 2 Moral','Die App hört jetzt auch Gespräche – Alle erhalten +1 Chaos','Wir haben das Geschäftsmodell geändert – Alle Spieler erhalten +3 Geld und verlieren 2 Moral','Das war Beta – Ein Spieler ignoriert alle negativen Effekte dieser Runde','Wir haben die Preise angepasst – Alle Spieler erhalten +2 Geld und verlieren 1 Moral','Das war ein Feature – Ein Spieler ignoriert alle negativen Effekte dieser Runde','Wir hören auf unsere Community – Alle Spieler erhalten +1 Moral','Das Produkt war Beta – Ein Spieler negiert ein Ereignis','Wir arbeiten an einer Lösung – Entferne 2 Chaos'];
+
+PD.forEach(([n,g,m,c])=>{let f=[];if(g)f.push(g>0?`+${g} Geld`:`${g} Geld`);if(m)f.push(m>0?`+${m} Moral`:`${m} Moral`);if(c)f.push(`+${c} Chaos`);CARDS.push({name:n,type:'Projekt',effect:f.join(' / '),geld:g,moral:m,chaos:c});});
+ER.forEach(t=>{const[n,...r]=t.split(' – ');CARDS.push({name:n,type:'Ereignis',effect:r.join(' – '),geld:0,moral:0,chaos:0});});
+
+// For Aktion/Ultra: parse simple numeric stats from effect text (e.g. "+4 Geld", "−1 Moral", "+2 Chaos")
+function parseStats(effect){
+  let g=0,m=0,c=0;
+  const gm=effect.match(/([+−\-])(\d+)\s*Geld/);
+  const mm=effect.match(/([+−\-])(\d+)\s*Moral/);
+  const cm=effect.match(/\+(\d+)\s*Chaos/);
+  if(gm){const s=gm[1]==='+'?1:-1;g=s*parseInt(gm[2]);}
+  if(mm){const s=mm[1]==='+'?1:-1;m=s*parseInt(mm[2]);}
+  if(cm){c=parseInt(cm[1]);}
+  return{geld:g,moral:m,chaos:c};
+}
+AR.forEach(t=>{const[n,...r]=t.split(' – ');const eff=r.join(' – ');const{geld,moral,chaos}=parseStats(eff);CARDS.push({name:n,type:'Aktion',effect:eff,geld,moral,chaos});});
+UR.forEach(t=>{const[n,...r]=t.split(' – ');const eff=r.join(' – ');const{geld,moral,chaos}=parseStats(eff);CARDS.push({name:n,type:'Ultra',effect:eff,geld,moral,chaos});});
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+function freshPlayer(name){return {name,geld:10,moral:10,safeThisRound:false,moralKaufDone:false,nextProjectDouble:false};}
+let S={
+  round:1, phase:0, chaos:0, currentPlayer:0, mainDraws:0,
+  players:[freshPlayer('Spieler 1'),freshPlayer('Spieler 2'),freshPlayer('Spieler 3')],
+  log:[]
+};
+
+// ─── DECKS ───────────────────────────────────────────────────────────────────
+const MAIN_POOL=CARDS.filter(c=>c.type!=='Ereignis');
+const EVENT_POOL=CARDS.filter(c=>c.type==='Ereignis');
+let mainDeck=[],eventDeck=[];
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+function resetDecks(){mainDeck=shuffle(MAIN_POOL);eventDeck=shuffle(EVENT_POOL);updateDeckCounts();document.getElementById('drawnMain').innerHTML='<div class="drawn-empty">Hauptdeck — klicken zum Ziehen</div>';document.getElementById('drawnEvent').innerHTML='<div class="drawn-empty">Ereignis wird automatisch gezogen</div>';addLog('Decks neu gemischt.','good');}
+function updateDeckCounts(){document.getElementById('mainDeckCount').textContent=mainDeck.length;document.getElementById('eventDeckCount').textContent=eventDeck.length;}
+function cardHTML(c){
+  const vals=[];
+  if(c.geld>0)vals.push(`<span class="dval dv-g">+${c.geld}G</span>`);
+  if(c.moral>0)vals.push(`<span class="dval dv-mp">+${c.moral}M</span>`);
+  if(c.moral<0)vals.push(`<span class="dval dv-mn">${c.moral}M</span>`);
+  if(c.chaos>0)vals.push(`<span class="dval dv-c">+${c.chaos}C</span>`);
+  return `<div class="drawn-card d${c.type}"><span class="dc-badge dcb-${c.type}">${c.type}</span><div class="dc-name">${c.name}</div><div class="dc-effect">${c.effect}</div>${vals.length?`<div class="dc-vals">${vals.join('')}</div>`:''}</div>`;
+}
+
+// ─── LOG & TOAST ─────────────────────────────────────────────────────────────
+function addLog(txt,type=''){S.log.unshift({r:S.round,p:S.phase+1,txt,type});renderLog();}
+function renderLog(){const el=document.getElementById('sideLog');if(!S.log.length){el.innerHTML='<div class="log-it" style="font-style:italic;opacity:.4;padding:8px 7px">Noch nichts passiert.</div>';return;}el.innerHTML=S.log.slice(0,60).map(l=>`<div class="log-it ${l.type}"><span class="log-r">R${l.r}</span>${l.txt}</div>`).join('');}
+let _tt;function toast(msg,type=''){const el=document.getElementById('toast');el.textContent=msg;el.className='show '+type;clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),3200);}
+
+// ─── CHAOS ───────────────────────────────────────────────────────────────────
+function adjChaos(d){
+  const prev=S.chaos;
+  S.chaos=Math.max(0,Math.min(20,S.chaos+d));
+  if(S.chaos===prev)return;
+  addLog(`Chaos: ${prev} → ${S.chaos}`,d>0?'warn':'');
+  [5,10,15,20].forEach(t=>{
+    if(prev<t&&S.chaos>=t){
+      toast(`⚠ Chaos ${t} erreicht!`,t>=20?'danger':'warn');
+      addLog(`Schwelle ${t}!`,t>=20?'danger':'warn');
+      if(t>=20)setTimeout(triggerWin,300);
+    }
+  });
+  renderChaos();
+}
+function renderChaos(){
+  document.getElementById('chaosNum').textContent=S.chaos;
+  document.getElementById('chaosFill').style.width=(S.chaos/20*100)+'%';
+  document.querySelectorAll('.cseg').forEach(s=>s.classList.toggle('hit',S.chaos>=parseInt(s.dataset.at)));
+}
+
+// ─── WIN ─────────────────────────────────────────────────────────────────────
+function triggerWin(){
+  const s=[...S.players].sort((a,b)=>(b.geld+b.moral)-(a.geld+a.moral));
+  document.getElementById('winName').textContent=s[0].name;
+  document.getElementById('winScore').textContent=s[0].geld+s[0].moral;
+  document.getElementById('win').classList.add('show');
+}
+
+// ─── POPUP ───────────────────────────────────────────────────────────────────
+let _autoCloseTimer=null;
+function showPopup(title, body, btnLabel, onOk, autoClose=false){
+  document.getElementById('turnPlayerName').textContent=title;
+  document.getElementById('turnEffects').innerHTML=body||'';
+  const btn=document.getElementById('turnOkBtn');
+  btn.textContent=btnLabel||'OK';
+  btn.style.display=autoClose?'none':'';
+  const pop=document.getElementById('turnPopup');
+  pop.classList.add('show');
+  clearTimeout(_autoCloseTimer);
+  const fresh=btn.cloneNode(true);
+  btn.parentNode.replaceChild(fresh,btn);
+  const close=()=>{pop.classList.remove('show');clearTimeout(_autoCloseTimer);if(onOk)onOk();};
+  fresh.style.display=autoClose?'none':'';
+  fresh.onclick=close;
+  if(autoClose){_autoCloseTimer=setTimeout(close,1000);}
+}
+function popupOpen(){return document.getElementById('turnPopup').classList.contains('show');}
+
+// ─── PLAYER STAT CHANGE ──────────────────────────────────────────────────────
+function applyStatChange(p,stat,delta,safe){
+  // safe=true means skip negative effects
+  if(stat==='moral'){
+    if(p.moral<=-2&&delta<0){return null;} // villain ignores loss
+    if(p.moral<=-2&&delta>0){return null;} // villain can't gain
+    if(safe&&delta<0){return `🛡 ${p.name}: Moralverlust negiert (Safe)`;}
+    const prev=p.moral;
+    p.moral+=delta;
+    if(p.moral<=-1&&prev>=0&&p.geld>=3)toast(`💳 PR-Notfall: ${p.name} kann 3 Geld zahlen → +1 Moral`,'warn');
+    if(p.moral<=-2&&prev>-2){toast(`😈 ${p.name}: Corporate Villain Mode!`,'danger');addLog(`${p.name}: Villain Mode!`,'danger');}
+    addLog(`${p.name}: ⭐ ${prev} → ${p.moral}`);
+    return `⭐ ${delta>0?'+':''}${delta} Moral (${prev}→${p.moral})`;
+  }
+  if(stat==='geld'){
+    if(safe&&delta<0){return `🛡 ${p.name}: Geldverlust negiert (Safe)`;}
+    const prev=p.geld;
+    p.geld=Math.max(0,p.geld+delta);
+    addLog(`${p.name}: 💰 ${prev} → ${p.geld}`);
+    if(p.geld>=30){addLog(`🏆 ${p.name} erreicht 30 Geld!`,'good');setTimeout(triggerWin,250);}
+    return `💰 ${delta>0?'+':''}${delta} Geld (${prev}→${p.geld})`;
+  }
+  return null;
+}
+
+// ─── PLAYERS RENDER ──────────────────────────────────────────────────────────
+function renderPlayers(){
+  document.getElementById('playersGrid').innerHTML=S.players.map((p,i)=>{
+    const v=p.moral<=-2;
+    const mc=p.moral>=5?'moral':p.moral>=1?'moral low':'moral bad';
+    const score=p.geld+p.moral;
+    const pr=!v&&p.moral>=0&&p.moral<=1&&p.geld>=3;
+    const isCurrent=i===S.currentPlayer&&S.phase===0;
+    return `<div class="pcard ${v?'villain':''} ${isCurrent?'current-turn':''}">
+      <div class="pcard-top">
+        <span class="pcard-num">${i+1}</span>
+        <input class="pname-input" value="${p.name}" data-ni="${i}" placeholder="Name…">
+        <button class="prm-btn" data-rm="${i}">✕</button>
+      </div>
+      <div class="pstats">
+        <div class="ps"><div class="ps-lbl">💰 Geld</div><div class="ps-val geld">${p.geld}</div><div class="ps-btns"><button class="ps-btn" data-pi="${i}" data-s="geld" data-d="-1">−</button><button class="ps-btn" data-pi="${i}" data-s="geld" data-d="1">+</button></div></div>
+        <div class="ps"><div class="ps-lbl">⭐ Moral</div><div class="ps-val ${mc}">${p.moral}</div><div class="ps-btns"><button class="ps-btn" data-pi="${i}" data-s="moral" data-d="-1">−</button><button class="ps-btn" data-pi="${i}" data-s="moral" data-d="1">+</button></div></div>
+        <div class="ps"><div class="ps-lbl">📊 Punkte</div><div class="ps-val pts">${score}</div><div style="height:27px"></div></div>
+      </div>
+      <div class="pcard-ft">
+        ${isCurrent?'<span class="ptag" style="background:rgba(92,184,92,0.12);color:var(--toxic);border:1px solid rgba(92,184,92,0.3)">▶ Am Zug</span>':''}
+        ${p.safeThisRound?'<span class="ptag" style="background:rgba(41,128,185,0.12);color:var(--blue);border:1px solid rgba(41,128,185,0.3)">🛡 Safe</span>':''}
+        ${pr?'<span class="ptag ptag-warn">PR-Rettung</span>':''}
+        ${v?'<span class="ptag ptag-danger">Villain Mode</span>':''}
+        <span class="ptag ptag-score" style="margin-left:auto">G+M=${score}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function adjStat(pi,stat,d){
+  // Manual +1 Moral in Aktionsphase costs 3 Geld
+  if(S.phase===1&&stat==='moral'&&d>0){
+    const p=S.players[pi];
+    if(p.geld<3){toast(`${p.name}: Zu wenig Geld für +1 Moral (kostet 3 Geld).`,'warn');return;}
+    p.geld-=3;
+    addLog(`${p.name}: 💰 zahlt 3 Geld für +1 Moral`,'warn');
+  }
+  const p=S.players[pi];const prev=p[stat];
+  if(stat==='geld')p.geld=Math.max(0,p.geld+d);
+  if(stat==='moral'){
+    if(p.moral<=-2&&d<0){toast(`${p.name}: Villain Mode — Verlust ignoriert.`,'warn');return;}
+    if(p.moral<=-2&&d>0){toast(`${p.name}: Villain Mode — Moral kann nicht steigen.`,'warn');return;}
+    p.moral+=d;
+    if(p.moral<=-1&&prev>=0&&p.geld>=3)toast(`💳 PR-Notfall: ${p.name} kann 3 Geld zahlen → +1 Moral`,'warn');
+    if(p.moral<=-2&&prev>-2){toast(`😈 ${p.name}: Corporate Villain Mode!`,'danger');addLog(`${p.name}: Villain Mode aktiviert!`,'danger');}
+  }
+  if(p[stat]!==prev)addLog(`${p.name}: ${stat==='geld'?'💰':'⭐'} ${prev>=0?'+':''}${prev} → ${p[stat]>=0?'+':''}${p[stat]}`);
+  if(stat==='geld'&&p.geld>=30){addLog(`🏆 ${p.name} erreicht 30 Geld!`,'good');setTimeout(triggerWin,250);}
+  renderPlayers();
+}
+
+document.getElementById('playersGrid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-pi][data-s]');if(b){adjStat(+b.dataset.pi,b.dataset.s,+b.dataset.d);return;}
+  const rm=e.target.closest('[data-rm]');if(rm&&S.players.length>1){addLog(`${S.players[+rm.dataset.rm].name} entfernt.`);S.players.splice(+rm.dataset.rm,1);renderPlayers();}
+});
+document.getElementById('playersGrid').addEventListener('input',e=>{const inp=e.target.closest('[data-ni]');if(inp)S.players[+inp.dataset.ni].name=inp.value;});
+document.getElementById('addPlrBtn').addEventListener('click',()=>{if(S.players.length>=6){toast('Maximal 6 Spieler.','warn');return;}S.players.push(freshPlayer(`Spieler ${S.players.length+1}`));addLog(`${S.players[S.players.length-1].name} beigetreten.`,'good');renderPlayers();});
+document.getElementById('resetBtn').addEventListener('click',()=>{if(!confirm('Spiel wirklich zurücksetzen?'))return;initGame(S.players.map(p=>p.name));});
+
+// ─── PHASE ENGINE ────────────────────────────────────────────────────────────
+// phase 0 = Projektphase, 1 = Aktionsphase, 2 = Ereignisphase, 3 = Chaosprüfung
+
+function renderPhase(){
+  document.getElementById('rndNum').textContent=S.round;
+  document.querySelectorAll('.ph-row').forEach((r,i)=>{
+    r.classList.toggle('active',i===S.phase);
+    r.classList.toggle('done',i<S.phase);
+  });
+  // Update sidebar "Weiter" button label based on phase
+  const labels=['→ Aktionsphase','→ Ereignisphase','→ Chaosprüfung','→ Neue Runde'];
+  document.getElementById('phNext').textContent=labels[S.phase]||'Weiter →';
+}
+
+function goToPhase(ph){
+  // Hide Aktionsbox when leaving phase 1
+  document.getElementById('aktionsBox').style.display='none';
+  S.phase=ph;
+  if(ph===0){
+    // New round
+    S.round++;
+    S.currentPlayer=0;
+    S.mainDraws=0;
+    S.players.forEach(p=>{p.safeThisRound=false;p.moralKaufDone=false;});
+    addLog(`─── Runde ${S.round} beginnt ───`,'good');
+    renderAll();
+    showPopup(`Runde ${S.round}`,`<span style="opacity:.5;font-size:.7rem">Projektphase startet — ${S.players[0].name} beginnt</span>`,'Los geht\'s',null,true);
+    return;
+  }
+  if(ph===1){enterAktionsphase();return;}
+  if(ph===2){enterEreignisphase();return;}
+  if(ph===3){enterChaosPruefung();return;}
+}
+
+// Manual Weiter button — only used for Aktionsphase → manually
+document.getElementById('phNext').addEventListener('click',()=>{
+  if(S.phase===0){
+    // Can only advance if all players drew a card
+    if(S.mainDraws<S.players.length){
+      toast(`Noch ${S.players.length-S.mainDraws} Spieler müssen eine Karte ziehen!`,'warn');return;
+    }
+    goToPhase(1);
+  } else if(S.phase===1){
+    goToPhase(2);
+  } else if(S.phase===2){
+    goToPhase(3);
+  } else if(S.phase===3){
+    goToPhase(0);
+  }
+});
+document.getElementById('phPrev').addEventListener('click',()=>{
+  if(S.phase>0)S.phase--;else if(S.round>1){S.round--;S.phase=3;}
+  renderPhase();renderPlayers();
+});
+document.getElementById('phaseDots').addEventListener('click',e=>{
+  const r=e.target.closest('[data-ph]');
+  if(r){S.phase=+r.dataset.ph;renderPhase();renderPlayers();}
+});
+
+// ─── ZENTRALE KARTENEFFEKT-AUSWERTUNG ────────────────────────────────────────
+function applyCardEffects(c, targetPlayerIdx){
+  const lines=[];
+  const eff=c.effect;
+
+  // ── Chaos ──
+  const chaosM=eff.match(/\+(\d+)\s*Chaos/i);
+  if(chaosM){adjChaos(parseInt(chaosM[1]));lines.push(`⚠ +${chaosM[1]} Chaos`);}
+  const chaosNegM=eff.match(/Entferne (\d+) Chaos/i);
+  if(chaosNegM){adjChaos(-parseInt(chaosNegM[1]));lines.push(`⚠ −${chaosNegM[1]} Chaos`);}
+
+  // ── Hilfsfunktionen ──
+  const reichster=()=>[...S.players].sort((a,b)=>(b.geld+b.moral)-(a.geld+a.moral))[0];
+  const zufaellig=()=>S.players[Math.floor(Math.random()*S.players.length)];
+  function moralCond(op,val,moral){
+    if(op==='≤'||op==='<='||op==='<')return moral<=parseInt(val);
+    if(op==='≥'||op==='>='||op==='>')return moral>=parseInt(val);
+    return false;
+  }
+
+  // ── ALLE Spieler ──
+  const alleGeldUndMoral=eff.match(/Alle\b.*?verlieren\s+(\d+)\s*Geld\s+und\s+(\d+)\s*Moral/i);
+  const alleErhaltenGeldVerlierenMoral=eff.match(/Alle\b.*?erhalten\s+\+?(\d+)\s*Geld.*?verlieren\s+(\d+)\s*Moral/i);
+  const alleVerlierenGeld=eff.match(/Alle\b.*?verlieren\s+(\d+)\s*Geld/i);
+  const alleVerlierenMoral=eff.match(/Alle\b.*?verlieren\s+(\d+)\s*Moral/i);
+  const alleErhaltenGeld=eff.match(/Alle\b.*?erhalten\s+\+?(\d+)\s*Geld/i);
+  const alleErhaltenMoral=eff.match(/Alle\b.*?erhalten\s+\+?(\d+)\s*Moral/i);
+
+  if(alleGeldUndMoral){
+    S.players.forEach(p=>{
+      const r1=applyStatChange(p,'geld',-parseInt(alleGeldUndMoral[1]),p.safeThisRound);if(r1)lines.push(r1);
+      const r2=applyStatChange(p,'moral',-parseInt(alleGeldUndMoral[2]),p.safeThisRound);if(r2)lines.push(r2);
+    });
+  } else if(alleErhaltenGeldVerlierenMoral){
+    S.players.forEach(p=>{
+      const r1=applyStatChange(p,'geld',parseInt(alleErhaltenGeldVerlierenMoral[1]),false);if(r1)lines.push(r1);
+      const r2=applyStatChange(p,'moral',-parseInt(alleErhaltenGeldVerlierenMoral[2]),p.safeThisRound);if(r2)lines.push(r2);
+    });
+  } else {
+    if(alleVerlierenGeld){S.players.forEach(p=>{const r=applyStatChange(p,'geld',-parseInt(alleVerlierenGeld[1]),p.safeThisRound);if(r)lines.push(r);});}
+    if(alleVerlierenMoral){S.players.forEach(p=>{const r=applyStatChange(p,'moral',-parseInt(alleVerlierenMoral[1]),p.safeThisRound);if(r)lines.push(r);});}
+    if(alleErhaltenGeld){S.players.forEach(p=>{const r=applyStatChange(p,'geld',parseInt(alleErhaltenGeld[1]),false);if(r)lines.push(r);});}
+    if(alleErhaltenMoral){S.players.forEach(p=>{const r=applyStatChange(p,'moral',parseInt(alleErhaltenMoral[1]),false);if(r)lines.push(r);});}
+  }
+
+  // ── Reichster Spieler ──
+  const reichsterKombi=eff.match(/[Rr]eichste[rn]?\s+Spieler\b.*?erh[äa]lt\s+\+?(\d+)\s*Geld.*?verliert\s+(\d+)\s*Moral/i);
+  const reichsterVerlGeld=eff.match(/[Rr]eichste[rn]?\s+Spieler\b.*?verliert\s+(\d+)\s*Geld/i);
+  const reichsterVerlMoral=eff.match(/[Rr]eichste[rn]?\s+Spieler\b.*?verliert\s+(\d+)\s*Moral/i);
+  const reichsterErhGeld=eff.match(/[Rr]eichste[rn]?\s+Spieler\b.*?erh[äa]lt\s+\+?(\d+)\s*Geld/i);
+  const reichsterErhMoral=eff.match(/[Rr]eichste[rn]?\s+Spieler\b.*?erh[äa]lt\s+\+?(\d+)\s*Moral/i);
+  if(reichsterKombi){
+    const p=reichster();
+    const r1=applyStatChange(p,'geld',parseInt(reichsterKombi[1]),false);if(r1)lines.push(`👑 ${p.name}: ${r1}`);
+    const r2=applyStatChange(p,'moral',-parseInt(reichsterKombi[2]),p.safeThisRound);if(r2)lines.push(`👑 ${p.name}: ${r2}`);
+  } else {
+    if(reichsterVerlGeld){const p=reichster();const r=applyStatChange(p,'geld',-parseInt(reichsterVerlGeld[1]),p.safeThisRound);if(r)lines.push(`👑 ${p.name}: ${r}`);}
+    if(reichsterVerlMoral){const p=reichster();const r=applyStatChange(p,'moral',-parseInt(reichsterVerlMoral[1]),p.safeThisRound);if(r)lines.push(`👑 ${p.name}: ${r}`);}
+    if(reichsterErhGeld){const p=reichster();const r=applyStatChange(p,'geld',parseInt(reichsterErhGeld[1]),false);if(r)lines.push(`👑 ${p.name}: ${r}`);}
+    if(reichsterErhMoral){const p=reichster();const r=applyStatChange(p,'moral',parseInt(reichsterErhMoral[1]),false);if(r)lines.push(`👑 ${p.name}: ${r}`);}
+  }
+
+  // ── Zufälliger Spieler ──
+  const zufallErhGeld=eff.match(/[Zz]uf[äa]lliger?\s+Spieler\b.*?erh[äa]lt\s+\+?(\d+)\s*Geld/i);
+  const zufallVerlMoral=eff.match(/[Zz]uf[äa]lliger?\s+Spieler\b.*?verliert\s+(\d+)\s*Moral/i);
+  if(zufallErhGeld){const p=zufaellig();const r=applyStatChange(p,'geld',parseInt(zufallErhGeld[1]),false);if(r)lines.push(`🎲 ${p.name}: ${r}`);}
+  if(zufallVerlMoral){const p=zufaellig();const r=applyStatChange(p,'moral',-parseInt(zufallVerlMoral[1]),p.safeThisRound);if(r)lines.push(`🎲 ${p.name}: ${r}`);}
+
+  // ── Spieler mit Moral-Bedingung ──
+  const moralBedGeld=eff.match(/Spieler mit Moral\s*(≤|<|≥|>)\s*(\d+)\s*verlieren\s+(\d+)\s*Geld/i);
+  const moralBedMoral=eff.match(/Spieler mit Moral\s*(≤|<|≥|>)\s*(\d+)\s*verlieren\s+(\d+)\s*Moral/i);
+  const moralBedErhGeld=eff.match(/Spieler mit Moral\s*(≤|<|≥|>)\s*(\d+)\s*erhalten\s+\+?(\d+)\s*Geld/i);
+  if(moralBedGeld){S.players.forEach(p=>{if(moralCond(moralBedGeld[1],moralBedGeld[2],p.moral)){const r=applyStatChange(p,'geld',-parseInt(moralBedGeld[3]),p.safeThisRound);if(r)lines.push(r);}});}
+  if(moralBedMoral){S.players.forEach(p=>{if(moralCond(moralBedMoral[1],moralBedMoral[2],p.moral)){const r=applyStatChange(p,'moral',-parseInt(moralBedMoral[3]),p.safeThisRound);if(r)lines.push(r);}});}
+  if(moralBedErhGeld){S.players.forEach(p=>{if(moralCond(moralBedErhGeld[1],moralBedErhGeld[2],p.moral)){const r=applyStatChange(p,'geld',parseInt(moralBedErhGeld[3]),false);if(r)lines.push(r);}});}
+
+  // ── Nur ziehender Spieler (kein Gruppen-Effekt erkannt) ──
+  const hatGruppenEffekt=alleGeldUndMoral||alleErhaltenGeldVerlierenMoral||
+    alleVerlierenGeld||alleVerlierenMoral||alleErhaltenGeld||alleErhaltenMoral||
+    reichsterKombi||reichsterVerlGeld||reichsterVerlMoral||reichsterErhGeld||reichsterErhMoral||
+    zufallErhGeld||zufallVerlMoral||moralBedGeld||moralBedMoral||moralBedErhGeld;
+
+  if(!hatGruppenEffekt && targetPlayerIdx!==undefined){
+    const p=S.players[targetPlayerIdx];
+    if(c.geld!==0){const r=applyStatChange(p,'geld',c.geld,false);if(r)lines.push(r);}
+    if(c.moral!==0){const r=applyStatChange(p,'moral',c.moral,false);if(r)lines.push(r);}
+  }
+
+  renderPlayers();
+  return lines;
+}
+
+// ─── PROJEKTPHASE ────────────────────────────────────────────────────────────
+function drawFromMain(){
+  if(popupOpen())return;
+  if(S.phase!==0){toast('Nur in der Projektphase ziehbar.','warn');return;}
+  if(S.mainDraws>=S.players.length){toast('Alle Spieler haben gezogen — Aktionsphase starten!','warn');return;}
+  if(!mainDeck.length){toast('Hauptdeck leer!','warn');return;}
+
+  const c=mainDeck.pop();
+  S.mainDraws++;
+  document.getElementById('drawnMain').innerHTML=cardHTML(c);
+  updateDeckCounts();
+  addLog(`[${S.players[S.currentPlayer].name}] zieht: ${c.name}`);
+
+  const p=S.players[S.currentPlayer];
+
+  // Check for "Verdopple das Geld eines Projekts" → set flag, apply next round
+  const isDouble=c.effect.toLowerCase().includes('verdopple das geld');
+  if(isDouble){
+    p.nextProjectDouble=true;
+    addLog(`${p.name}: 🔁 Nächstes Projekt wird verdoppelt`,'good');
+  }
+
+  const lines=applyCardEffects(c, S.currentPlayer);
+
+  // Apply doubling if flag was set from a PREVIOUS card
+  if(!isDouble && p.nextProjectDouble && c.type==='Projekt' && c.geld>0){
+    const bonus=c.geld; // already applied, add same again
+    applyStatChange(p,'geld',bonus,false);
+    lines.push(`🔁 Startup-Pivot: +${bonus} Geld verdoppelt!`);
+    p.nextProjectDouble=false;
+    addLog(`${p.name}: 🔁 Projekt verdoppelt (+${bonus} Geld)`,'good');
+  }
+
+  const isLast=S.mainDraws>=S.players.length;
+  showPopup(
+    p.name,
+    `<div style="margin-bottom:8px;font-size:.65rem;opacity:.5">${c.name}</div>`+
+    (lines.length?lines.map(l=>`<div class="turn-effect-row">${l}</div>`).join(''):'<span style="opacity:.4">Keine Stat-Änderungen</span>'),
+    isLast?'Weiter → Aktionsphase':'Weiter →',
+    ()=>{
+      if(isLast){
+        goToPhase(1);
+      } else {
+        S.currentPlayer=(S.currentPlayer+1)%S.players.length;
+        renderPlayers();
+        const next=S.players[S.currentPlayer];
+        addLog(`▶ ${next.name} ist am Zug.`);
+        showPopup(
+          `${next.name} ist dran`,
+          '<span style="opacity:.45;font-size:.65rem">Karte ziehen…</span>',
+          'Los geht\'s', null, true  // autoClose after 2s
+        );
+      }
+    }
+  );
+}
+
+// ─── AKTIONSPHASE ────────────────────────────────────────────────────────────
+function enterAktionsphase(){
+  S.phase=1;
+  renderPhase();renderPlayers();
+  addLog('── Aktionsphase ──','warn');
+
+  // Show the aktionsBox
+  document.getElementById('aktionsBox').style.display='';
+  document.getElementById('aktionConfirm').style.display='none';
+
+  // Render one button per player
+  document.getElementById('aktionPlayerBtns').innerHTML=S.players.map((p,i)=>
+    `<button class="adj-btn" style="font-size:.65rem;padding:5px 12px;${p.moralKaufDone?'opacity:.4;cursor:not-allowed;':''}" onclick="aktionMoralKauf(${i})">${p.name}${p.moralKaufDone?' ✓':''}</button>`
+  ).join('');
+}
+
+function aktionMoralKauf(pi){
+  const p=S.players[pi];
+  const box=document.getElementById('aktionConfirm');
+  if(p.moralKaufDone){
+    box.style.display='';
+    box.style.background='var(--gold-light)';
+    box.style.borderColor='rgba(184,134,11,0.25)';
+    box.innerHTML=`⚠ <strong>${p.name}</strong> hat den Notfall-Moralkauf diese Runde bereits genutzt.`;
+    return;
+  }
+  if(p.geld<3){
+    box.style.display='';
+    box.style.background='var(--red-light)';
+    box.style.borderColor='rgba(192,57,43,0.25)';
+    box.innerHTML=`❌ <strong>${p.name}</strong> hat nur ${p.geld} Geld — mindestens 3 benötigt.`;
+    return;
+  }
+  p.geld-=3;
+  p.moral+=1;
+  p.moralKaufDone=true;
+  addLog(`${p.name}: 💳 Notfall-Moral (+1 Moral / −3 Geld)`,'warn');
+  renderPlayers();
+  document.getElementById('aktionPlayerBtns').innerHTML=S.players.map((pl,i)=>
+    `<button class="adj-btn" style="font-size:.65rem;padding:5px 12px;${pl.moralKaufDone?'opacity:.4;cursor:not-allowed;':''}" onclick="aktionMoralKauf(${i})">${pl.name}${pl.moralKaufDone?' ✓':''}</button>`
+  ).join('');
+  box.style.display='';
+  box.style.background='var(--green-light)';
+  box.style.borderColor='rgba(45,106,79,0.25)';
+  box.innerHTML=`✅ <strong>${p.name}</strong>: +1 Moral, −3 Geld → jetzt ${p.moral} Moral / ${p.geld} Geld`;
+}
+
+// ─── EREIGNISPHASE ───────────────────────────────────────────────────────────
+function enterEreignisphase(){
+  S.phase=2;
+  renderPhase();
+  addLog('── Ereignisphase ──','warn');
+
+  if(!eventDeck.length){
+    toast('Ereignisstapel leer — Spielende!','danger');
+    addLog('Ereignisstapel leer!','danger');
+    triggerWin();return;
+  }
+
+  // Flip animation
+  const area=document.getElementById('drawnEvent');
+  area.innerHTML='<div class="drawn-card dEreignis" style="display:flex;align-items:center;justify-content:center;min-height:80px;font-size:2rem;animation:flip .4s ease">⚡</div>';
+
+  setTimeout(()=>{
+    const c=eventDeck.pop();
+    updateDeckCounts();
+    area.innerHTML=cardHTML(c);
+    addLog(`Ereignis: ${c.name}`,'warn');
+
+    // Find lowest score player → safe
+    const scores=S.players.map((p,i)=>({i,score:p.geld+p.moral}));
+    scores.sort((a,b)=>a.score-b.score);
+    const lowestScore=scores[0].score;
+    const safeIdx=scores[0].i;
+    const effectLower=c.effect.toLowerCase();
+    const grantsSafe=effectLower.includes('niedrigsten')&&effectLower.includes('negiert');
+    if(grantsSafe){
+      S.players[safeIdx].safeThisRound=true;
+      addLog(`🛡 ${S.players[safeIdx].name} ist Safe (niedrigster Score: ${lowestScore})`,'good');
+    }
+
+    const lines=applyCardEffects(c, undefined);
+
+    showPopup(
+      `Ereignis!`,
+      `<div style="font-weight:700;margin-bottom:6px;font-size:.9rem">${c.name}</div>`+
+      `<div style="font-size:.7rem;opacity:.65;margin-bottom:10px">${c.effect}</div>`+
+      (lines.length?lines.map(l=>`<div class="turn-effect-row" style="font-size:.68rem">${l}</div>`).join(''):''),
+      'Weiter → Chaosprüfung',
+      ()=>goToPhase(3)
+    );
+  }, 600);
+}
+
+// ─── CHAOSPRÜFUNG ────────────────────────────────────────────────────────────
+function enterChaosPruefung(){
+  S.phase=3;
+  renderPhase();
+  addLog('── Chaosprüfung ──','warn');
+
+  if(S.chaos>=20){triggerWin();return;}
+
+  // Flash chaos value
+  const el=document.getElementById('chaosNum');
+  el.style.transition='transform .15s, color .15s';
+  el.style.transform='scale(2.2)';
+  el.style.color='var(--red)';
+  setTimeout(()=>{el.style.transform='scale(1)';el.style.color='var(--ink)';},500);
+
+  // Check thresholds
+  const msgs=[];
+  if(S.chaos>=15)msgs.push('⚠ Chaos-Spirale aktiv: +1 Chaos pro Projektkarte!');
+  else if(S.chaos>=10){
+    msgs.push('Krise! Alle verlieren 1 Moral.');
+    S.players.forEach(p=>applyStatChange(p,'moral',-1,p.safeThisRound));
+    renderPlayers();
+  } else if(S.chaos>=5){
+    msgs.push('Warnung! Spieler mit Moral < 3 verlieren 1 Geld.');
+    S.players.forEach(p=>{if(p.moral<3)applyStatChange(p,'geld',-1,p.safeThisRound);});
+    renderPlayers();
+  } else {
+    msgs.push('Keine Schwelle erreicht. Alles im grünen Bereich.');
+  }
+
+  showPopup(
+    `Chaos: ${S.chaos}`,
+    `<div style="font-size:3rem;font-weight:900;font-family:'Playfair Display',serif;color:var(--red);margin-bottom:8px">${S.chaos}<span style="font-size:1rem;opacity:.4">/20</span></div>`+
+    msgs.map(m=>`<div style="font-size:.72rem;opacity:.75;margin-top:4px">${m}</div>`).join(''),
+    'Weiter → Neue Runde',
+    ()=>goToPhase(0)
+  );
+}
+
+// ─── EREIGNIS: manueller Klick blockiert (automatisch) ───────────────────────
+function drawFromEvents(){toast('Ereigniskarten werden automatisch in der Ereignisphase gezogen.','warn');}
+
+// ─── PHASE RENDER ─────────────────────────────────────────────────────────────
+function renderAll(){renderChaos();renderPlayers();renderPhase();renderLog();}
+
+// ─── BROWSER ─────────────────────────────────────────────────────────────────
+let bType='Alle';
+function renderBrowser(){
+  const q=(document.getElementById('searchFld')?.value||'').toLowerCase();
+  const f=CARDS.filter(c=>(bType==='Alle'||c.type===bType)&&`${c.name} ${c.effect}`.toLowerCase().includes(q));
+  document.getElementById('cardCt').textContent=`${f.length} von 174 Karten`;
+  document.getElementById('cardsGrid').innerHTML=f.map(c=>{
+    const v=[];
+    if(c.geld>0)v.push(`<span class="dval dv-g">+${c.geld}G</span>`);
+    if(c.moral>0)v.push(`<span class="dval dv-mp">+${c.moral}M</span>`);
+    if(c.moral<0)v.push(`<span class="dval dv-mn">${c.moral}M</span>`);
+    if(c.chaos>0)v.push(`<span class="dval dv-c">+${c.chaos}C</span>`);
+    return `<div class="gc t-${c.type}"><span class="gc-type">${c.type}</span><div class="gc-name">${c.name}</div><div class="gc-effect">${c.effect}</div>${v.length?`<div class="gc-vals">${v.join('')}</div>`:''}</div>`;
+  }).join('');
+}
+document.getElementById('searchFld').addEventListener('input',renderBrowser);
+document.querySelector('.type-pills').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;document.querySelectorAll('.tp').forEach(x=>x.classList.remove('active'));b.classList.add('active');bType=b.dataset.t;renderBrowser();});
+
+// ─── SETUP & INIT ─────────────────────────────────────────────────────────────
+function initGame(names){
+  S={round:1,phase:0,chaos:0,currentPlayer:0,mainDraws:0,players:names.map(n=>freshPlayer(n||'Spieler')),log:[]};
+  resetDecks();renderAll();
+  addLog('Neues Spiel gestartet.','good');
+  toast('Geschäftsbetrieb aufgenommen.');
+  setTimeout(()=>showPopup(
+    `${S.players[0].name} beginnt!`,
+    '<span style="opacity:.45;font-size:.65rem">Projektphase — Karte ziehen</span>',
+    'Los geht\'s', null, true
+  ),200);
+}
+
+// ─── START MENÜ ──────────────────────────────────────────────────────────────
+let smCount=3, smNames=['','','','','',''];
+
+function renderSmNames(){
+  document.getElementById('smNameInputs').innerHTML=Array.from({length:smCount},(_,i)=>`
+    <div class="sm-name-row">
+      <span class="sm-name-num">${i+1}</span>
+      <input class="sm-input" value="${smNames[i]||''}" data-smi="${i}" placeholder="Firmenname…">
+    </div>`).join('');
+  document.querySelectorAll('[data-smi]').forEach(inp=>inp.addEventListener('input',()=>{smNames[+inp.dataset.smi]=inp.value;}));
+}
+document.getElementById('smCntBtns').addEventListener('click',e=>{
+  const b=e.target.closest('[data-c]');if(!b)return;
+  document.querySelectorAll('#smCntBtns [data-c]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');smCount=+b.dataset.c;renderSmNames();
+});
+document.getElementById('smStartBtn').addEventListener('click',()=>{
+  const names=Array.from({length:smCount},(_,i)=>smNames[i]||`Spieler ${i+1}`);
+  document.getElementById('startMenu').classList.add('hidden');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelector('.nav-btn[data-tab="spielstand"]').classList.add('active');
+  document.getElementById('tab-spielstand').classList.add('active');
+  initGame(names);
+});
+renderSmNames();
+
+// TABS
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('active');}));
+
+// INIT
+renderAll();renderBrowser();addLog('App geladen.','good');
+</script>
+</body>
+</html>
